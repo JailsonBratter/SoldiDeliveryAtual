@@ -1,0 +1,114 @@
+go
+alter table pedido add taxas Decimal(12,2) default 0
+
+GO
+/****** Object:  StoredProcedure [dbo].[sp_ins_Pedido]    Script Date: 02/10/2019 11:38:20 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+
+
+  ALTER PROCEDURE [dbo].[sp_ins_Pedido]  
+                @FILIAL VARCHAR(20),  
+                @PEDIDO CHAR(8),  
+                @STATUS INT,  
+                @TIPO INT,  
+                @CLIENTE_FORNEC VARCHAR(20),  
+                @DATA_CADASTRO DATETIME,  
+                @DATA_ENTREGA DATETIME,  
+                @HORA VARCHAR(5),  
+                @DESCONTO DECIMAL(12,2),  
+                @TOTAL DECIMAL(12,2),  
+                @USUARIO VARCHAR(20),  
+                @OBS TEXT,  
+                @CFOP NUMERIC(4),  
+                @ORCAMENTO CHAR(8),  
+                @FUNCIONARIO VARCHAR(20),  
+                @ID TINYINT,  
+                @COTACAO INT,  
+                @HORA_FIM VARCHAR(5),  
+                @IMPRESSO TINYINT,  
+                @TABELA_DESCONTO VARCHAR(20),  
+                @PEDIDO_SIMPLES TINYINT,  
+                @CENTRO_CUSTO VARCHAR(9),  
+                @CODVENDEDOR INT,  
+                @ENTREGADOR VARCHAR(20),
+                @OPERADOR INT,
+                @ORIGEM VARCHAR(3) = '',
+                @ID_MOVIMENTO INT = 0,
+				@ENTREGA INT = 0,
+				@LUGARENTREGA VARCHAR(20) = '',
+				@TXENTREGA DECIMAL(12,2) = 0
+AS 
+                BEGIN   
+                               SET NOCOUNT  ON     
+                               INSERT INTO PEDIDO  
+                               ( 
+                                               FILIAL,   
+                                               PEDIDO,   
+                                               STATUS,   
+                                               TIPO,   
+                                               CLIENTE_FORNEC,   
+                                               DATA_CADASTRO,   
+                                               DATA_ENTREGA,   
+                                               HORA,   
+                                               DESCONTO,   
+                                               TOTAL,   
+                                               USUARIO,   
+                                               OBS,   
+                                               CFOP,   
+                                               ORCAMENTO,   
+                                               FUNCIONARIO,   
+                                               ID,   
+                                               COTACAO,   
+                                               HORA_FIM,   
+                                               IMPRESSO,   
+                                               TABELA_DESCONTO,   
+                                               PEDIDO_SIMPLES,   
+                                               CENTRO_CUSTO,   
+                                               CODVENDEDOR,   
+                                               ENTREGADOR,
+                                               OPERADOR,
+                                               ORIGEM,
+                                               ID_MOVIMENTO,
+											   ENTREGA,
+											   LUGAR_ENTREGA,
+											   TAXAS
+                               ) VALUES   ( 
+                                               @FILIAL,   
+                                               @PEDIDO,   
+                                               @STATUS,   
+                                               @TIPO,   
+                                               @CLIENTE_FORNEC,   
+                                               @DATA_CADASTRO,   
+                                               @DATA_ENTREGA,   
+                                               @HORA,   
+                                               @DESCONTO,   
+                                               @TOTAL,   
+                                               @USUARIO,   
+                                               @OBS,   
+                                               @CFOP,   
+                                               @ORCAMENTO,   
+                                               @FUNCIONARIO,   
+                                               @ID,   
+                                               @COTACAO,   
+                                               @HORA_FIM,   
+                                               @IMPRESSO,   
+                                               @TABELA_DESCONTO,   
+                                               @PEDIDO_SIMPLES,   
+                                               @CENTRO_CUSTO,   
+                                               @CODVENDEDOR,   
+                                               @ENTREGADOR,
+                                               @OPERADOR,
+                                               @ORIGEM,
+                                               @ID_MOVIMENTO,
+											   @ENTREGA,
+											   @LUGARENTREGA,
+											   @TXENTREGA
+                               )  
+                END
+
+

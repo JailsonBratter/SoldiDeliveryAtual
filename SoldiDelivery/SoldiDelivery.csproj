@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{007F0502-8648-4C1F-8A37-B19020129956}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SoldiDelivery</RootNamespace>
+    <AssemblyName>SoldiDelivery</AssemblyName>
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>BratterDelivery.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.VisualBasic.PowerPacks.Vs, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ChecaPedido.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ChecaPedido.Designer.cs">
+      <DependentUpon>ChecaPedido.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\Caixa.cs" />
+    <Compile Include="Classes\Cliente.cs" />
+    <Compile Include="Classes\ClienteRappi.cs" />
+    <Compile Include="Classes\ClienteWS.cs" />
+    <Compile Include="Classes\Comanda.cs" />
+    <Compile Include="Classes\CupomFinDAO.cs" />
+    <Compile Include="Classes\Departamento.cs" />
+    <Compile Include="Classes\DistanceAPIClasses.cs" />
+    <Compile Include="Classes\Filial.cs" />
+    <Compile Include="Classes\RappiCancel.cs" />
+    <Compile Include="Classes\RappiOrder.cs" />
+    <Compile Include="Classes\RappiOrderCollections.cs" />
+    <Compile Include="Classes\WSCEP.cs" />
+    <Compile Include="Classes\WSRappi.cs" />
+    <Compile Include="frmComanda.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmComanda.Designer.cs">
+      <DependentUpon>frmComanda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmConfigurador.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConfigurador.Designer.cs">
+      <DependentUpon>frmConfigurador.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\Impressao.cs" />
+    <Compile Include="Classes\ItemCupomDAO.cs" />
+    <Compile Include="Classes\Listas.cs" />
+    <Compile Include="Classes\myComboBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Classes\Entregador.cs" />
+    <Compile Include="Classes\Finalizadora.cs" />
+    <Compile Include="Classes\Operador.cs" />
+    <Compile Include="Classes\Pedido.cs" />
+    <Compile Include="Classes\PedidoItens.cs" />
+    <Compile Include="Classes\PedidoPagamento.cs" />
+    <Compile Include="Classes\Produto.cs" />
+    <Compile Include="Classes\ProdutoAtivo.cs" />
+    <Compile Include="Classes\ProdutoObservacao.cs" />
+    <Compile Include="Classes\Spool.cs" />
+    <Compile Include="Classes\Uteis.cs" />
+    <Compile Include="Classes\XML.cs" />
+    <Compile Include="Code\Funcoes.cs" />
+    <Compile Include="Dispositivos\Impressoras\IMP_ELGIN.cs" />
+    <Compile Include="Dispositivos\Impressoras\IMP_ELGINDLL.cs" />
+    <Compile Include="Dispositivos\Impressoras\IMP_EPSON.cs" />
+    <Compile Include="Dispositivos\Impressoras\IMP_EPSONDLL.cs" />
+    <Compile Include="Dispositivos\Impressoras\IMP_NF.cs" />
+    <Compile Include="Dispositivos\Impressoras\IMP_SWEDA.cs" />
+    <Compile Include="Dispositivos\Impressoras\IMP_SWEDADLL.cs" />
+    <Compile Include="Dispositivos\SATs\SATELGIN.cs" />
+    <Compile Include="Dispositivos\SATs\SATEPSON.cs" />
+    <Compile Include="Dispositivos\SATs\SATSWEDA.cs" />
+    <Compile Include="Dispositivos\SATs\SAT_ACESSO.cs" />
+    <Compile Include="frmAbertura.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAbertura.Designer.cs">
+      <DependentUpon>frmAbertura.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCliente.Designer.cs">
+      <DependentUpon>frmCliente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmConsultaCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConsultaCliente.Designer.cs">
+      <DependentUpon>frmConsultaCliente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmConsultaProdutos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConsultaProdutos.Designer.cs">
+      <DependentUpon>frmConsultaProdutos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="dao\Conexao.cs" />
+    <Compile Include="frmDelivery.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDelivery.Designer.cs">
+      <DependentUpon>frmDelivery.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmEntregador.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEntregador.Designer.cs">
+      <DependentUpon>frmEntregador.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmEntregas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEntregas.Designer.cs">
+      <DependentUpon>frmEntregas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmFechamento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFechamento.Designer.cs">
+      <DependentUpon>frmFechamento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmHistoricoCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHistoricoCliente.Designer.cs">
+      <DependentUpon>frmHistoricoCliente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmItensDadosAdicionais.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmItensDadosAdicionais.Designer.cs">
+      <DependentUpon>frmItensDadosAdicionais.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMotivoCancelamento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMotivoCancelamento.Designer.cs">
+      <DependentUpon>frmMotivoCancelamento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMsgCarregando.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMsgCarregando.Designer.cs">
+      <DependentUpon>frmMsgCarregando.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmObservacao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmObservacao.Designer.cs">
+      <DependentUpon>frmObservacao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPagamento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPagamento.Designer.cs">
+      <DependentUpon>frmPagamento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPedido.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPedido.Designer.cs">
+      <DependentUpon>frmPedido.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPedidoItemObservacao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPedidoItemObservacao.Designer.cs">
+      <DependentUpon>frmPedidoItemObservacao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPedidoManutencao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPedidoManutencao.Designer.cs">
+      <DependentUpon>frmPedidoManutencao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPedidoTela2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPedidoTela2.Designer.cs">
+      <DependentUpon>frmPedidoTela2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmProdutoQuantidade.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmProdutoQuantidade.Designer.cs">
+      <DependentUpon>frmProdutoQuantidade.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmProdutos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmProdutos.Designer.cs">
+      <DependentUpon>frmProdutos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRappi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRappi.Designer.cs">
+      <DependentUpon>frmRappi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRecebimento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRecebimento.Designer.cs">
+      <DependentUpon>frmRecebimento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmReforco.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReforco.Designer.cs">
+      <DependentUpon>frmReforco.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRelFechamento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRelFechamento.Designer.cs">
+      <DependentUpon>frmRelFechamento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTransferencia.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTransferencia.Designer.cs">
+      <DependentUpon>frmTransferencia.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Global.cs" />
+    <Compile Include="frmFinalizacaoPedido.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFinalizacaoPedido.Designer.cs">
+      <DependentUpon>frmFinalizacaoPedido.cs</DependentUpon>
+    </Compile>
+    <Compile Include="mdiPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="mdiPrincipal.Designer.cs">
+      <DependentUpon>mdiPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="ChecaPedido.resx">
+      <DependentUpon>ChecaPedido.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmComanda.resx">
+      <DependentUpon>frmComanda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmConfigurador.resx">
+      <DependentUpon>frmConfigurador.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAbertura.resx">
+      <DependentUpon>frmAbertura.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCliente.resx">
+      <DependentUpon>frmCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmConsultaCliente.resx">
+      <DependentUpon>frmConsultaCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmConsultaProdutos.resx">
+      <DependentUpon>frmConsultaProdutos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDelivery.resx">
+      <DependentUpon>frmDelivery.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEntregador.resx">
+      <DependentUpon>frmEntregador.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEntregas.resx">
+      <DependentUpon>frmEntregas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFechamento.resx">
+      <DependentUpon>frmFechamento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHistoricoCliente.resx">
+      <DependentUpon>frmHistoricoCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmItensDadosAdicionais.resx">
+      <DependentUpon>frmItensDadosAdicionais.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMotivoCancelamento.resx">
+      <DependentUpon>frmMotivoCancelamento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMsgCarregando.resx">
+      <DependentUpon>frmMsgCarregando.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmObservacao.resx">
+      <DependentUpon>frmObservacao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPagamento.resx">
+      <DependentUpon>frmPagamento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPedido.resx">
+      <DependentUpon>frmPedido.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPedidoItemObservacao.resx">
+      <DependentUpon>frmPedidoItemObservacao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPedidoManutencao.resx">
+      <DependentUpon>frmPedidoManutencao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPedidoTela2.resx">
+      <DependentUpon>frmPedidoTela2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmProdutoQuantidade.resx">
+      <DependentUpon>frmProdutoQuantidade.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmProdutos.resx">
+      <DependentUpon>frmProdutos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRappi.resx">
+      <DependentUpon>frmRappi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRecebimento.resx">
+      <DependentUpon>frmRecebimento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReforco.resx">
+      <DependentUpon>frmReforco.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTransferencia.resx">
+      <DependentUpon>frmTransferencia.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFinalizacaoPedido.resx">
+      <DependentUpon>frmFinalizacaoPedido.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="mdiPrincipal.resx">
+      <DependentUpon>mdiPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Bratter.ico" />
+    <Content Include="BratterDelivery.ico" />
+    <Content Include="Imagens\AdicionaAtualiza.jpg" />
+    <Content Include="Imagens\Analise.png" />
+    <Content Include="Imagens\Baixar.png" />
+    <Content Include="Imagens\Bratter.ico" />
+    <Content Include="Imagens\Calculadora.png" />
+    <Content Include="Imagens\Caminhao.png" />
+    <Content Include="Imagens\Cancel.png" />
+    <Content Include="Imagens\carregar4.gif" />
+    <Content Include="Imagens\Carteira.png" />
+    <Content Include="Imagens\CirculoAmarelo.png" />
+    <Content Include="Imagens\CirculoPreto.png" />
+    <Content Include="Imagens\CirculoVerde.png" />
+    <Content Include="Imagens\CirculoVermelho.png" />
+    <Content Include="Imagens\Close.png" />
+    <Content Include="Imagens\Concluir.png" />
+    <Content Include="Imagens\edit.png" />
+    <Content Include="Imagens\Entrega.png" />
+    <Content Include="Imagens\Entregador.png" />
+    <Content Include="Imagens\Entregador2.png" />
+    <Content Include="Imagens\EpsonDelivery.png" />
+    <Content Include="Imagens\Fechar.png" />
+    <Content Include="Imagens\ico-impressora.png" />
+    <Content Include="Imagens\Ico_new.PNG" />
+    <Content Include="Imagens\Ico_recycle.png" />
+    <Content Include="Imagens\Ico_Sair.PNG" />
+    <Content Include="Imagens\Ico_save.png" />
+    <Content Include="Imagens\Impressora.png" />
+    <Content Include="Imagens\Logo.jpg" />
+    <Content Include="Imagens\logo.png" />
+    <Content Include="Imagens\LogoCupom.jpg" />
+    <Content Include="Imagens\LogoCupom2.jpg" />
+    <Content Include="Imagens\Lupa.png" />
+    <Content Include="Imagens\LupaPequena.png" />
+    <Content Include="Imagens\Novo.png" />
+    <Content Include="Imagens\Observacao.png" />
+    <Content Include="Imagens\Ok.png" />
+    <Content Include="Imagens\Open.png" />
+    <Content Include="Imagens\PedidoDelivery.png" />
+    <Content Include="Imagens\ProcuraCliente.png" />
+    <Content Include="Imagens\Reforco.png" />
+    <Content Include="Imagens\Sangria.png" />
+    <Content Include="Imagens\Voltar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0,Profile=Client">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 Client Profile %28x86 e x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

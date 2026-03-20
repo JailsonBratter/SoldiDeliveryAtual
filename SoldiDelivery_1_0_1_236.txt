@@ -1,0 +1,21 @@
+
+
+SET ANSI_PADDING ON
+GO
+
+/****** Object:  Index [ix_filial_dtcad_status]    Script Date: 12/12/2023 11:10:08 ******/
+CREATE NONCLUSTERED INDEX [ix_filial_dtcad_status] ON [dbo].[Pedido]
+(
+	[Filial] ASC,
+	[Data_cadastro] ASC,
+	[Status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+
+alter table pedido add hora_saida varchar(8), hora_baixa varchar(8)
+
+go
+alter table pedido alter column id_movimento int 
+
+--**** Somente se o comando anterior der erro, executar update pedido set ID_MOVIMENTO = 0

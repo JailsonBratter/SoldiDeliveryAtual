@@ -1,0 +1,104 @@
+-- Soldi Delivery
+-- Script
+--> SQL -->
+GO
+ALTER TABLE pedido_itens_obs  
+DROP CONSTRAINT PK_pedido_itens_obs;   
+
+GO
+ALTER TABLE pedido_itens_obs ALTER column OBS varchar(40) NOT NULL
+
+GO
+ALTER TABLE pedido_itens_obs
+ADD CONSTRAINT PK_pedido_itens_obs PRIMARY KEY CLUSTERED (filial, pedido, plu, obs);
+
+GO
+ALTER TABLE Finalizadora 
+ADD 
+Valida_Cliente TinyInt Default 0,
+Checa_Limite TinyInt Default 0 
+
+GO
+UPDATE Finalizadora SET Valida_Cliente = 0, Checa_Limite = 0
+
+
+GO
+
+/****** Object:  Index [PK_cliente_local_entrega]    Script Date: 19/09/2019 08:24:21 ******/
+ALTER TABLE [dbo].[cliente_local_entrega] ADD  CONSTRAINT [PK_cliente_local_entrega] PRIMARY KEY CLUSTERED 
+(
+	[codigo_cliente] ASC,
+	[Lugar] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+alter table cliente_local_entrega add numero varchar(9), bairro varchar(50) 
+
+--** Alterações a partir de 25/09/2019
+go
+alter table pedido add Lugar_Entrega Varchar(20)
+go
+update pedido set lugar_entrega = ''
+
+go
+alter table pedido_itens add ID_Fracao Tinyint default 0
+
+GO
+/****** Object:  StoredProcedure [dbo].[sp_Ins_Pedido_Itens]    Script Date: 25/09/2019 11:22:02 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+
+
+ALTER Procedure [dbo].[sp_Ins_Pedido_Itens]  
+	@FILIAL VARCHAR(20),  
+	@PEDIDO CHAR(8),  
+	@PLU VARCHAR(17),  
+	@QTDE DECIMAL(12,3),  
+	@EMBALAGEM INT,  
+	@UNITARIO DECIMAL(12,2),  
+	@TOTAL DECIMAL(12,2),  
+	@ID TINYINT,  
+	@EAN VARCHAR(15),  
+	@TIPO INT,  
+	@DESCONTO NUMERIC(12,2),
+	@IDFRACAO INT = 0  
+AS 
+	BEGIN   
+		SET NOCOUNT  ON     
+		INSERT INTO PEDIDO_ITENS  ( 
+			FILIAL,   
+			PEDIDO,   
+			PLU,   
+			QTDE,   
+			EMBALAGEM,   
+			UNITARIO,   
+			TOTAL,   
+			ID,   
+			EAN,   
+			TIPO,   
+			DESCONTO,
+			ID_FRACAO
+		) VALUES   ( 
+			@FILIAL,   
+			@PEDIDO,   
+			@PLU,   
+			@QTDE,   
+			@EMBALAGEM,   
+			@UNITARIO,   
+			@TOTAL,   
+			@ID,   
+			@EAN,   
+			@TIPO,   
+			@DESCONTO,
+			@IDFRACAO
+		)  
+	END
+
+
+
+
+

@@ -1,0 +1,207 @@
+
+ALTER TABLE Pedido ADD Entregador VARCHAR(20)
+
+ALTER TABLE Pedido_Pagamento Add Ordem Int DEFAULT 0 --//Coluna ordem deverá fazer parte da chave primária
+ALTER TABLE Pedido_Pagamento Add Troco Numeric(12,2) DEFAULT 0
+ALTER TABLE Pedido_Pagamento Add Finalizadora Int DEFAULT 0
+
+UPDATE Pedido_Pagamento SET Ordem = 0 WHERE ORDEM IS NULL
+
+
+GO
+
+/****** Object:  StoredProcedure [dbo].[sp_ins_Pedido]    Script Date: 12/03/2015 09:32:54 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+  CREATE PROCEDURE [dbo].[sp_ins_Pedido]  
+	@FILIAL VARCHAR(20),  
+	@PEDIDO CHAR(8),  
+	@STATUS INT,  
+	@TIPO INT,  
+	@CLIENTE_FORNEC VARCHAR(20),  
+	@DATA_CADASTRO DATETIME,  
+	@DATA_ENTREGA DATETIME,  
+	@HORA VARCHAR(5),  
+	@DESCONTO DECIMAL,  
+	@TOTAL DECIMAL,  
+	@USUARIO VARCHAR(20),  
+	@OBS TEXT,  
+	@CFOP DECIMAL,  
+	@ORCAMENTO CHAR(8),  
+	@FUNCIONARIO VARCHAR(20),  
+	@ID TINYINT,  
+	@COTACAO INT,  
+	@HORA_FIM VARCHAR(5),  
+	@IMPRESSO TINYINT,  
+	@TABELA_DESCONTO VARCHAR(20),  
+	@PEDIDO_SIMPLES TINYINT,  
+	@CENTRO_CUSTO VARCHAR(9),  
+	@CODVENDEDOR INT,  
+	@ENTREGADOR VARCHAR(20)   
+AS 
+	BEGIN   
+		SET NOCOUNT  ON     
+		INSERT INTO PEDIDO  
+		( 
+			FILIAL,   
+			PEDIDO,   
+			STATUS,   
+			TIPO,   
+			CLIENTE_FORNEC,   
+			DATA_CADASTRO,   
+			DATA_ENTREGA,   
+			HORA,   
+			DESCONTO,   
+			TOTAL,   
+			USUARIO,   
+			OBS,   
+			CFOP,   
+			ORCAMENTO,   
+			FUNCIONARIO,   
+			ID,   
+			COTACAO,   
+			HORA_FIM,   
+			IMPRESSO,   
+			TABELA_DESCONTO,   
+			PEDIDO_SIMPLES,   
+			CENTRO_CUSTO,   
+			CODVENDEDOR,   
+			ENTREGADOR
+		) VALUES   ( 
+			@FILIAL,   
+			@PEDIDO,   
+			@STATUS,   
+			@TIPO,   
+			@CLIENTE_FORNEC,   
+			@DATA_CADASTRO,   
+			@DATA_ENTREGA,   
+			@HORA,   
+			@DESCONTO,   
+			@TOTAL,   
+			@USUARIO,   
+			@OBS,   
+			@CFOP,   
+			@ORCAMENTO,   
+			@FUNCIONARIO,   
+			@ID,   
+			@COTACAO,   
+			@HORA_FIM,   
+			@IMPRESSO,   
+			@TABELA_DESCONTO,   
+			@PEDIDO_SIMPLES,   
+			@CENTRO_CUSTO,   
+			@CODVENDEDOR,   
+			@ENTREGADOR
+		)  
+	END
+GO
+
+GO
+
+/****** Object:  StoredProcedure [dbo].[sp_Ins_Pedido_Itens]    Script Date: 12/03/2015 09:33:10 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+CREATE Procedure [dbo].[sp_Ins_Pedido_Itens]  
+	@FILIAL VARCHAR(20),  
+	@PEDIDO CHAR(8),  
+	@PLU VARCHAR(17),  
+	@QTDE DECIMAL(12,3),  
+	@EMBALAGEM INT,  
+	@UNITARIO DECIMAL(12,2),  
+	@TOTAL DECIMAL(12,2),  
+	@ID TINYINT,  
+	@EAN VARCHAR(15),  
+	@TIPO INT,  
+	@DESCONTO NUMERIC(12,2)   
+AS 
+	BEGIN   
+		SET NOCOUNT  ON     
+		INSERT INTO PEDIDO_ITENS  ( 
+			FILIAL,   
+			PEDIDO,   
+			PLU,   
+			QTDE,   
+			EMBALAGEM,   
+			UNITARIO,   
+			TOTAL,   
+			ID,   
+			EAN,   
+			TIPO,   
+			DESCONTO
+		) VALUES   ( 
+			@FILIAL,   
+			@PEDIDO,   
+			@PLU,   
+			@QTDE,   
+			@EMBALAGEM,   
+			@UNITARIO,   
+			@TOTAL,   
+			@ID,   
+			@EAN,   
+			@TIPO,   
+			@DESCONTO
+		)  
+	END
+GO
+
+GO
+
+/****** Object:  StoredProcedure [dbo].[sp_Ins_Pedido_Pagamento]    Script Date: 12/03/2015 09:33:22 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+
+CREATE PROCEDURE [dbo].[sp_Ins_Pedido_Pagamento]  
+	@VENCIMENTO DATETIME,  
+	@FILIAL VARCHAR(20),
+	@PEDIDO VARCHAR(8),  
+	@CLIENTE_FORNEC VARCHAR(20),  
+	@TIPO TINYINT,  
+	@TIPO_PAGAMENTO VARCHAR(30),  
+	@VALOR DECIMAL(12,2),
+	@TROCO DECIMAL(12,2),
+	@ORDEM INT,
+	@FINALIZADORA INT
+AS 
+BEGIN   
+	SET NOCOUNT  ON     
+	INSERT INTO PEDIDO_PAGAMENTO  
+	( 
+		VENCIMENTO,   
+		FILIAL,   
+		PEDIDO,   
+		CLIENTE_FORNEC,   
+		TIPO,   
+		TIPO_PAGAMENTO,   
+		VALOR,
+		TROCO,
+		ORDEM,
+		FINALIZADORA
+	 ) VALUES   ( 
+		@VENCIMENTO,   
+		@FILIAL,   
+		@PEDIDO,   
+		@CLIENTE_FORNEC,   
+		@TIPO,   
+		@TIPO_PAGAMENTO,   
+		@VALOR,
+		@TROCO,
+		@ORDEM,
+		@FINALIZADORA)  
+END
+GO
+

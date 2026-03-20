@@ -1,0 +1,2 @@
+
+alter table pedido add hora_saida varchar(8), hora_baixa varchar(8)
